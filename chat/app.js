@@ -19,14 +19,16 @@ async function loadQuestions() {
   const list = document.getElementById('question-list');
   list.innerHTML = '';
   data.forEach(q => {
-      const div = document.createElement('div');
-  div.classList.add('question-card');
-  div.innerHTML = `
-    <a href="question.html?id=${q.id}" class="question-title">${q.title}</a>
-    <p class="asker">投稿者: ${q.asker}</p>
-  `;
-  list.appendChild(div);
-});
+    const div = document.createElement('div');
+    div.classList.add('question-card');
+    const detailUrl = new URL('../questions/', window.location.href);
+    detailUrl.searchParams.set('id', q.id);
+    div.innerHTML = `
+      <a href="${detailUrl.href}" class="question-title">${q.title}</a>
+      <p class="asker">投稿者: ${q.asker}</p>
+    `;
+    list.appendChild(div);
+  });
 }
 
 // 質問投稿
